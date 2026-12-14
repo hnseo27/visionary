@@ -215,6 +215,9 @@ $("submit").onclick=async function(){
  btn.disabled=false;
 };
 
+var GROUPS=[{t:"악기",parts:["베이스","드럼","일렉","건반"]},{t:"싱어",parts:["싱어"]}];
+function who(r){return r.part==="싱어"?r.name:r.name+"("+r.part+")"}
+function inGroup(r,g){return g.parts.indexOf(r.part)>=0}
 function drawStatus(){
  var box=$("status");box.textContent="";
  $("cnt").textContent=rows.length?"("+rows.length+"명)":"";
@@ -224,28 +227,37 @@ function drawStatus(){
  ATT.forEach(function(a){
   var ps=rows.filter(function(r){return has(r,a.k)});
   var s=el("div","stat",a.t);s.appendChild(el("b",null,ps.length+"명"));
-  s.appendChild(el("span",null,ps.map(function(r){return r.name}).join(", ")));g.appendChild(s);
+  s.appendChild(el("span",null,GROUPS.map(function(gr){return gr.t+" "+ps.filter(function(r){return inGroup(r,gr)}).length}).join(" · ")));
+  s.appendChild(el("br"));
+  s.appendChild(el("span",null,ps.map(who).join(", ")));
+  g.appendChild(s);
  });
  box.appendChild(g);
 
- box.appendChild(el("h2",null,"파트별 연습 참여"));
+ box.appendChild(el("h2",null,"연습 가능 인원"));
  var w=el("div","scroll"),tb=el("table"),hd=el("tr");
- ["파트"].concat(DAYS.map(function(d){return d.t})).forEach(function(h){hd.appendChild(el("th",null,h))});
+ ["구분"].concat(DAYS.map(function(d){return d.t})).forEach(function(h){hd.appendChild(el("th",null,h))});
  tb.appendChild(hd);
- PARTS.forEach(function(p){
-  var pr=rows.filter(function(r){return r.part===p});
-  var tr=el("tr");tr.appendChild(el("td",null,p+" ("+pr.length+")"));
+ function yes(d){return function(r){return r.practice&&r.practice[d.k]==="yes"}}
+ function no(d){return function(r){return r.practice&&r.practice[d.k]==="no"}}
+ GROUPS.forEach(function(gr){
+  var pr=rows.filter(function(r){return inGroup(r,gr)});
+  var tr=el("tr");tr.appendChild(el("td",null,gr.t+" ("+pr.length+")"));
   DAYS.forEach(function(d){
    var td=el("td");
-   pr.filter(function(r){return r.practice&&r.practice[d.k]==="yes"}).forEach(function(r){td.appendChild(el("span","tag y",r.name))});
-   pr.filter(function(r){return r.practice&&r.practice[d.k]==="no"}).forEach(function(r){td.appendChild(el("span","tag n",r.name))});
-   if(!pr.length)td.appendChild(el("span","empty","-"));
+   if(!pr.length){td.appendChild(el("span","empty","-"));tr.appendChild(td);return}
+   var b=el("div",null,"가능 "+pr.filter(yes(d)).length+"명");b.style.fontWeight="600";b.style.marginBottom="2px";td.appendChild(b);
+   pr.filter(yes(d)).forEach(function(r){td.appendChild(el("span","tag y",who(r)))});
+   pr.filter(no(d)).forEach(function(r){td.appendChild(el("span","tag n",who(r)))});
    tr.appendChild(td);
   });
   tb.appendChild(tr);
  });
+ var tot=el("tr");var tc=el("td",null,"전체 ("+rows.length+")");tc.style.fontWeight="600";tot.appendChild(tc);
+ DAYS.forEach(function(d){var td=el("td",null,"가능 "+rows.filter(yes(d)).length+"명");td.style.fontWeight="600";tot.appendChild(td)});
+ tb.appendChild(tot);
  w.appendChild(tb);box.appendChild(w);
- var lg=el("p","empty","초록=참여, 빨강=불가");lg.style.fontSize="12px";box.appendChild(lg);
+ var lg=el("p","empty","초록=가능, 빨강=불가");lg.style.fontSize="12px";box.appendChild(lg);
 
  box.appendChild(el("h2",null,"수련회 참석 명단"));
  var w2=el("div","scroll"),t2=el("table"),h2=el("tr");
