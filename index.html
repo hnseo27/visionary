@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>2027 빛청년부 겨울수련회 일정 취합</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--ink:#1c2033;--mute:#6b7189;--line:#e2e5ef;--acc:#4a5bd8;--accbg:#e9ecff;--ok:#1f8a5b;--okbg:#e3f5ec;--no:#c0453a;--nobg:#fbe9e7;--btn:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#14161f;--card:#1e2130;--ink:#eceefb;--mute:#9aa0bb;--line:#2e3247;--acc:#8d9bff;--accbg:#2a2f55;--ok:#5fd3a0;--okbg:#1b3329;--no:#ff8f84;--nobg:#3a2321;--btn:#14161f;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;line-height:1.5}
+main{max-width:640px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:22px;margin:8px 0 4px}
+.sub{color:var(--mute);font-size:14px;margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+h2{font-size:16px;margin:0 0 12px}
+h2 .m{font-weight:400;color:var(--mute);font-size:13px}
+label.f{display:block;font-size:13px;color:var(--mute);margin:12px 0 6px}
+input[type=text],input[type=password],textarea{font-family:inherit;width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-size:16px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hint{font-size:12px;color:var(--mute);margin:6px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:9px 14px;border-radius:999px;font-size:14px;cursor:pointer;font-family:inherit}
+.chip[aria-pressed=true]{background:var(--accbg);border-color:var(--acc);color:var(--acc);font-weight:600}
+.opt{display:block;width:100%;text-align:left;border-radius:12px;padding:12px 14px;margin-bottom:8px;font-size:15px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.tog{display:flex;gap:6px}
+.tog .chip{padding:7px 16px}
+.tog .chip.yes[aria-pressed=true]{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.tog .chip.no[aria-pressed=true]{background:var(--nobg);border-color:var(--no);color:var(--no)}
+button.go{width:100%;margin-top:14px;padding:14px;border:0;border-radius:12px;background:var(--acc);color:var(--btn);font-size:16px;font-weight:700;cursor:pointer;font-family:inherit}
+button.go:disabled{opacity:.5}
+button.sec{margin-top:10px;padding:9px 14px;border:1px solid var(--acc);border-radius:10px;background:transparent;color:var(--acc);font-size:14px;cursor:pointer;font-family:inherit}
+button.sec:disabled{opacity:.5}
+.msg{font-size:14px;margin-top:10px;min-height:20px}
+.msg.err{color:var(--no)}.msg.ok{color:var(--ok)}
+.sumgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:14px}
+.stat{background:var(--bg);border-radius:10px;padding:10px 12px;font-size:13px;color:var(--mute)}
+.stat b{display:block;color:var(--ink);font-size:20px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:420px}
+th,td{padding:8px 6px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--mute);font-weight:600;font-size:12px}
+.tag{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;margin:1px 2px 1px 0}
+.tag.y{background:var(--okbg);color:var(--ok)}.tag.n{background:var(--nobg);color:var(--no)}
+.empty{color:var(--mute);font-size:14px}
+.head{display:flex;justify-content:space-between;align-items:center}
+.head button{margin:0}
+</style>
+</head>
+<body>
+<main>
+<h1>2027 빛청년부 겨울수련회</h1>
+<p class="sub">수련회 참석 범위와 찬양팀 연습 가능 여부를 알려주세요. 이름과 비밀번호로 언제든 다시 불러와 수정할 수 있어요.</p>
+
+<section class="card">
+<h2>기본 정보</h2>
+<div class="two">
+ <div><label class="f" for="name">이름</label>
+ <input type="text" id="name" maxlength="20" autocomplete="off" placeholder="이름"></div>
+ <div><label class="f" for="pin">비밀번호 (숫자 4자리)</label>
+ <input type="password" id="pin" maxlength="4" inputmode="numeric" pattern="[0-9]*" autocomplete="off" placeholder="••••"></div>
+</div>
+<p class="hint">비밀번호는 내 응답을 나중에 수정할 때만 써요. 이미 제출했다면 이름과 비밀번호를 넣고 아래 버튼을 눌러 주세요.</p>
+<button class="sec" id="load" type="button">내 응답 불러오기</button>
+<label class="f">파트</label>
+<div class="chips" id="parts"></div>
+</section>
+
+<section class="card">
+<h2>수련회 참석 <span class="m">1/28(목) ~ 1/30(토) · 중복 선택 가능</span></h2>
+<div id="attend"></div>
+</section>
+
+<section class="card">
+<h2>연습 가능 여부 <span class="m">연 : 주일 18:00~</span></h2>
+<div id="practice"></div>
+<label class="f" for="note">특이사항 (선택)</label>
+<textarea id="note" rows="3" maxlength="300" placeholder="예) 2일차 오전부터 참석, 1/17 연습은 19시부터 가능"></textarea>
+<button class="go" id="submit" type="button">제출하기</button>
+<div class="msg" id="msg" role="status"></div>
+</section>
+
+<section class="card">
+<div class="head"><h2>제출 현황 <span class="m" id="cnt"></span></h2><button class="sec" id="refresh" type="button">새로고침</button></div>
+<div id="status"><p class="empty">불러오는 중…</p></div>
+</section>
+</main>
+
+<script>
+var API_URL = "https://script.google.com/macros/s/AKfycbxX_knmoisfaeidiQ5LQPsEsbn7YKjXZEWQskGmYpt6F4d92RpHRF_YkOVyw1t9VW2b-Q/exec";
+
+(function(){
+var PARTS=["베이스","드럼","일렉","건반","싱어"];
+var ATT=[
+ {k:"open",t:"여는 예배 참여"},
+ {k:"d1",t:"1일차 집회 참여"},
+ {k:"d2",t:"2일차 집회 참여"},
+ {k:"close",t:"닫는 예배 참여"}
+];
+var DAYS=[{k:"0110",t:"1/10 (일)"},{k:"0117",t:"1/17 (일)"},{k:"0124",t:"1/24 (일)"}];
+var state={part:"",attend:[],practice:{}};
+var rows=[];
+
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function $(id){return document.getElementById(id)}
+function say(t,c){var m=$("msg");m.textContent=t;m.className="msg "+(c||"")}
+function has(r,k){return Array.isArray(r.attend)&&r.attend.indexOf(k)>=0}
+function attLabel(r){var o=ATT.filter(function(a){return has(r,a.k)}).map(function(a){return a.t.replace(" 참여","")});return o.length?o.join(" · "):"참석 없음"}
+
+function drawParts(){
+ var box=$("parts");box.textContent="";
+ PARTS.forEach(function(p){
+  var b=el("button","chip",p);b.type="button";b.setAttribute("aria-pressed",String(state.part===p));
+  b.onclick=function(){state.part=p;drawParts()};box.appendChild(b);
+ });
+}
+function drawAttend(){
+ var box=$("attend");box.textContent="";
+ ATT.forEach(function(a){
+  var on=state.attend.indexOf(a.k)>=0;
+  var b=el("button","chip opt",(on?"✓ ":"")+a.t);b.type="button";b.setAttribute("aria-pressed",String(on));
+  b.onclick=function(){var i=state.attend.indexOf(a.k);if(i>=0)state.attend.splice(i,1);else state.attend.push(a.k);drawAttend()};box.appendChild(b);
+ });
+}
+function drawPractice(){
+ var box=$("practice");box.textContent="";
+ DAYS.forEach(function(d){
+  var r=el("div","row");r.appendChild(el("span",null,d.t));
+  var t=el("div","tog");
+  [["yes","참여"],["no","불가"]].forEach(function(o){
+   var b=el("button","chip "+o[0],o[1]);b.type="button";b.setAttribute("aria-pressed",String(state.practice[d.k]===o[0]));
+   b.onclick=function(){state.practice[d.k]=o[0];drawPractice()};t.appendChild(b);
+  });
+  r.appendChild(t);box.appendChild(r);
+ });
+}
+
+function apiGet(){
+ return fetch(API_URL+(API_URL.indexOf("?")>=0?"&":"?")+"action=list&t="+Date.now()).then(function(r){return r.json()});
+}
+function apiPost(payload){
+ return fetch(API_URL,{method:"POST",body:JSON.stringify(payload)}).then(function(r){return r.json()});
+}
+
+function readCreds(){
+ var name=$("name").value.trim().replace(/\s+/g," ");
+ var pin=$("pin").value.trim();
+ if(!name){say("이름을 입력해 주세요.","err");return null}
+ if(!/^\d{4}$/.test(pin)){say("비밀번호는 숫자 4자리로 입력해 주세요.","err");return null}
+ return {name:name,pin:pin};
+}
+function noApi(){
+ if(API_URL)return false;
+ say("아직 저장소가 연결되지 않았어요. 관리자에게 문의해 주세요.","err");return true;
+}
+
+$("load").onclick=async function(){
+ if(noApi())return;
+ var c=readCreds();if(!c)return;
+ var b=$("load");b.disabled=true;say("불러오는 중…");
+ try{
+  var res=await apiPost({action:"load",name:c.name,pin:c.pin});
+  if(res.ok){
+   var r=res.data;
+   state.part=PARTS.indexOf(r.part)>=0?r.part:"";
+   state.attend=Array.isArray(r.attend)?r.attend.slice():[];
+   state.practice=Object.assign({},r.practice||{});
+   $("note").value=r.note||"";
+   drawParts();drawAttend();drawPractice();
+   say("내 응답을 불러왔어요. 고친 뒤 ‘제출하기’를 눌러 주세요.","ok");
+  }else if(res.error==="pin")say("비밀번호가 맞지 않아요.","err");
+  else if(res.error==="none")say("이 이름으로 제출된 응답이 없어요.","err");
+  else say("불러오지 못했어요. 잠시 후 다시 시도해 주세요.","err");
+ }catch(e){say("불러오지 못했어요. 인터넷 연결을 확인해 주세요.","err")}
+ b.disabled=false;
+};
+
+$("submit").onclick=async function(){
+ if(noApi())return;
+ var c=readCreds();if(!c)return;
+ if(!state.part)return say("파트를 선택해 주세요.","err");
+ for(var i=0;i<DAYS.length;i++)if(!state.practice[DAYS[i].k])return say(DAYS[i].t+" 연습 가능 여부를 선택해 주세요.","err");
+ var btn=$("submit");btn.disabled=true;say("제출 중…");
+ try{
+  var res=await apiPost({action:"submit",name:c.name,pin:c.pin,part:state.part,attend:state.attend,practice:state.practice,note:$("note").value.trim()});
+  if(res.ok){say(res.updated?"수정되었어요. 감사합니다!":"제출되었어요. 감사합니다!","ok");loadStatus()}
+  else if(res.error==="pin")say("같은 이름으로 이미 제출된 응답이 있고 비밀번호가 달라요. 본인이라면 비밀번호를 확인해 주세요. 동명이인이면 이름 뒤에 구분(예: 김철수B)을 붙여 주세요.","err");
+  else say("제출하지 못했어요. 잠시 후 다시 시도해 주세요.","err");
+ }catch(e){say("제출하지 못했어요. 인터넷 연결을 확인해 주세요.","err")}
+ btn.disabled=false;
+};
+
+function drawStatus(){
+ var box=$("status");box.textContent="";
+ $("cnt").textContent=rows.length?"("+rows.length+"명)":"";
+ if(!rows.length){box.appendChild(el("p","empty","아직 제출한 사람이 없어요."));return}
+
+ var g=el("div","sumgrid");
+ ATT.forEach(function(a){
+  var ps=rows.filter(function(r){return has(r,a.k)});
+  var s=el("div","stat",a.t);s.appendChild(el("b",null,ps.length+"명"));
+  s.appendChild(el("span",null,ps.map(function(r){return r.name}).join(", ")));g.appendChild(s);
+ });
+ box.appendChild(g);
+
+ box.appendChild(el("h2",null,"파트별 연습 참여"));
+ var w=el("div","scroll"),tb=el("table"),hd=el("tr");
+ ["파트"].concat(DAYS.map(function(d){return d.t})).forEach(function(h){hd.appendChild(el("th",null,h))});
+ tb.appendChild(hd);
+ PARTS.forEach(function(p){
+  var pr=rows.filter(function(r){return r.part===p});
+  var tr=el("tr");tr.appendChild(el("td",null,p+" ("+pr.length+")"));
+  DAYS.forEach(function(d){
+   var td=el("td");
+   pr.filter(function(r){return r.practice&&r.practice[d.k]==="yes"}).forEach(function(r){td.appendChild(el("span","tag y",r.name))});
+   pr.filter(function(r){return r.practice&&r.practice[d.k]==="no"}).forEach(function(r){td.appendChild(el("span","tag n",r.name))});
+   if(!pr.length)td.appendChild(el("span","empty","-"));
+   tr.appendChild(td);
+  });
+  tb.appendChild(tr);
+ });
+ w.appendChild(tb);box.appendChild(w);
+ var lg=el("p","empty","초록=참여, 빨강=불가");lg.style.fontSize="12px";box.appendChild(lg);
+
+ box.appendChild(el("h2",null,"수련회 참석 명단"));
+ var w2=el("div","scroll"),t2=el("table"),h2=el("tr");
+ ["이름","파트","참석","특이사항"].forEach(function(h){h2.appendChild(el("th",null,h))});
+ t2.appendChild(h2);
+ rows.forEach(function(r){
+  var tr=el("tr");
+  tr.appendChild(el("td",null,r.name));tr.appendChild(el("td",null,r.part));
+  tr.appendChild(el("td",null,attLabel(r)));tr.appendChild(el("td",null,r.note||""));
+  t2.appendChild(tr);
+ });
+ w2.appendChild(t2);box.appendChild(w2);
+}
+
+async function loadStatus(){
+ var box=$("status");
+ if(!API_URL){box.textContent="";box.appendChild(el("p","empty","저장소가 아직 연결되지 않았어요."));return}
+ var b=$("refresh");b.disabled=true;
+ try{
+  var res=await apiGet();
+  if(!res.ok)throw new Error("fail");
+  rows=(res.data||[]).filter(function(r){return r&&r.name});
+  rows.sort(function(a,b){return PARTS.indexOf(a.part)-PARTS.indexOf(b.part)||a.name.localeCompare(b.name,"ko")});
+  drawStatus();
+ }catch(e){box.textContent="";box.appendChild(el("p","empty","현황을 불러오지 못했어요. 새로고침을 눌러 다시 시도해 주세요."))}
+ b.disabled=false;
+}
+$("refresh").onclick=loadStatus;
+
+drawParts();drawAttend();drawPractice();loadStatus();
+})();
+</script>
+</body>
+</html>
